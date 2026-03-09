@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_guinea_perf/page_with_memory_consumed.dart';
 import 'package:flutter_guinea_perf/photos_feed_screen.dart';
 import 'package:flutter_guinea_perf/ui/atoms/kill.dart';
 import 'package:flutter_guinea_perf/ui/atoms/opacity.dart';
@@ -50,7 +51,8 @@ class _BottomTabsState extends State<BottomTabs> {
   static const List<Widget> _widgetOptions = <Widget>[
     PhotosFeedScreen(),
     DummyTab(),
-    PerformanceTab()
+    PerformanceTab(),
+    PageWithHighMemoryConsumed(),
   ];
 
   void _onItemTapped(int index) {
@@ -63,24 +65,17 @@ class _BottomTabsState extends State<BottomTabs> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: null,
-      body: Center(
-        child: _widgetOptions.elementAt(_selectedIndex),
-      ),
+      body: Center(child: _widgetOptions.elementAt(_selectedIndex)),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.photo),
-            label: 'Photos',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Likes',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.photo), label: 'Photos'),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Likes'),
           BottomNavigationBarItem(
             icon: Icon(Icons.fire_truck),
             label: 'Performance',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.memory), label: 'Memory'),
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: Colors.amber[800],

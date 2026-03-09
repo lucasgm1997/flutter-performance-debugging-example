@@ -3,9 +3,9 @@ import 'package:flutter_guinea_perf/ui/skeleton/placeholders.dart';
 
 const _shimmerGradient = LinearGradient(
   colors: [
-    Color(0xFFEBEBF4),
+    Colors.green,
     Color(0xFFF4F4F4),
-    Color(0xFFEBEBF4),
+    Colors.red,
   ],
   stops: [
     0.1,
