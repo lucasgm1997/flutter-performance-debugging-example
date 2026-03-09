@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_guinea_perf/dummy_tab.dart';
 import 'package:flutter_guinea_perf/page_with_memory_consumed.dart';
 import 'package:flutter_guinea_perf/photos_feed_screen.dart';
 import 'package:flutter_guinea_perf/ui/atoms/kill.dart';
@@ -9,26 +11,6 @@ class BottomTabs extends StatefulWidget {
 
   @override
   State<BottomTabs> createState() => _BottomTabsState();
-}
-
-class DummyTab extends StatelessWidget {
-  const DummyTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dummy tab'),
-        backgroundColor: const Color(0xFFFFB347),
-      ),
-      body: const Center(
-        child: Text(
-          'Just an empty dummy tab',
-          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-        ),
-      ),
-    );
-  }
 }
 
 class PerformanceTab extends StatelessWidget {
